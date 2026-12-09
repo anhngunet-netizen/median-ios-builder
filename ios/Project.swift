@@ -9,17 +9,6 @@ let appName = env["TUIST_APP_NAME"] ?? "EduKit App"
 let marketingVersion = env["TUIST_MARKETING_VERSION"] ?? "1.0.0"
 let projectVersion = env["TUIST_PROJECT_VERSION"] ?? "1"
 
-var resourceList: [ResourceFileElement] = [
-    "LeanIOS/appConfig.json",
-    "LeanIOS/customCSS.css",
-    "LeanIOS/customJS.js",
-    "LeanIOS/Images.xcassets"
-]
-
-if FileManager.default.fileExists(atPath: "LeanIOS/local_site") {
-    resourceList.append(.folderReference(path: "LeanIOS/local_site"))
-}
-
 let project = Project(
     name: projectName,
     targets: [
@@ -42,7 +31,12 @@ let project = Project(
                 "NSLocationWhenInUseUsageDescription": .string("Cho phép ứng dụng truy cập Vị trí khi trang web yêu cầu.")
             ]),
             sources: ["LeanIOS/Sources/**"],
-            resources: ResourceFileElements(resources: resourceList)
+            resources: [
+                "LeanIOS/appConfig.json",
+                "LeanIOS/customCSS.css",
+                "LeanIOS/customJS.js",
+                "LeanIOS/Images.xcassets"
+            ]
         )
     ]
 )
